@@ -6,7 +6,7 @@
 ## 功能特性
 
 - **自动化测试**：自动完成从源码编译、MIPS 模拟执行到结果验证的全流程。
-- **差异比对**：使用 Unified Diff 格式精确展示学生输出与标准答案之间的差异。
+- **差异比对**：使用 Unified Diff 格式精确展示待测编译器输出与标准答案之间的差异。
 - **性能统计**：解析模拟器日志，报告 MIPS 程序的指令总数与运行周期数。
 - **资源管理**：自动清理临时工作目录，并具备超时处理机制以防止死循环。
 
@@ -29,7 +29,7 @@
 
 ## 配置说明
 
-将 `config.example.json` 复制为 `config.json`，修改 `config.json` 文件，使其指向您的编译器可执行文件。支持使用绝对路径，或相对于 `run.py` 的相对路径。
+将 `config.example.json` 复制为 `config.json`，修改 `config.json` 文件，使其指向待测编译器可执行文件。支持使用绝对路径，或相对于 `run.py` 的相对路径。
 
 `config.json` 示例：
 ```json
@@ -56,8 +56,8 @@ python3 run.py 1001 1009
 
 ## 输出说明
 
-- **Accept**：通过。学生的输出与标准答案完全一致。控制台将显示性能数据（如：`34 insts, 59.5 cycles`）。
-- **Wrong Answer**：答案错误。学生的输出与标准答案不一致。控制台将打印 Diff 报告，对比 `Your Output (Mine)` 与 `Standard Answer (Ref)` 的差异。
+- **Accept**：通过。待测编译器的输出与标准答案完全一致。控制台将显示性能数据（如：`34 insts, 59.5 cycles`）。
+- **Wrong Answer**：答案错误。待测编译器的输出与标准答案不一致。控制台将打印 Diff 报告，对比 `Your Output (Mine)` 与 `Standard Answer (Ref)` 的差异。
 - **RuntimeError**：运行时错误。表示编译失败、非零返回码或执行超时（默认 60 秒）。
 
 ## 许可证与声明
@@ -69,5 +69,5 @@ python3 run.py 1001 1009
 **Mars4_5.jar**
 本项目包含 `Mars4_5.jar`（MIPS 汇编器与运行时模拟器），仅用于教学验证与测试目的。MARS 由密苏里州立大学（Missouri State University）开发。
 
-- 包含此 JAR 文件是为了便于直接运行和验证学生编译器生成的 MIPS 代码。
+- 包含此 JAR 文件是为了便于直接运行和验证待测编译器生成的 MIPS 代码。
 - 任何针对本项目的进一步分发，请务必遵守 MARS 的原始许可条款。
